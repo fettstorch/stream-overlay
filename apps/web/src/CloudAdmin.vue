@@ -90,6 +90,20 @@ async function saveTitle() {
 }
 const tutorialOpen = ref(false);
 const publicTutorialOpen = ref(true);
+const publicTutorialVideo = ref<HTMLVideoElement>();
+const showDemo = new URLSearchParams(location.search).has("showdemo");
+watchEffect((onCleanup) => {
+  if (!showDemo || sessionState.value !== "anonymous") return;
+  const video = publicTutorialVideo.value;
+  if (!video) return;
+  const timer = setTimeout(() => {
+    video.scrollIntoView({
+      block: "center",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }, 4000);
+  onCleanup(() => clearTimeout(timer));
+});
 const profile = ref<PublicActorProfile | null>(null);
 const profileState = ref<"loading" | "ready" | "unavailable">("loading");
 const copied = ref<string | null>(null);
@@ -696,6 +710,7 @@ onBeforeUnmount(() => {
         </p>
         <video
           v-if="publicTutorialOpen"
+          ref="publicTutorialVideo"
           class="tutorial-video"
           controls
           autoplay
