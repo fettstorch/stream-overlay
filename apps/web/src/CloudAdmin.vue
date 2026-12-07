@@ -714,6 +714,7 @@ onBeforeUnmount(() => {
           class="tutorial-video"
           controls
           autoplay
+          loop
           muted
           playsinline
           aria-label="Emotes tutorial"
